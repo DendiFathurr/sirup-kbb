@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Pengadaan KBB - Kelompok 7</title>
+    <link rel="icon" href="data:,"/>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css"/>
+    <link rel="stylesheet" href="assets/css/styles.css?v=2"/>
+    <script defer src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+    <script defer src="assets/js/map.js"></script>
+    <script defer src="assets/js/app.js"></script>
+    <style>
+        /* Inovasi UI: Floating Info Box Kelompok 7 */
+        .info-lokus-kbb {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(18, 18, 18, 0.9);
+            border: 1px solid #4caf50;
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 9999;
+            font-family: sans-serif;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+            pointer-events: none;
+        }
+        .info-lokus-kbb h4 { margin: 0 0 5px 0; color: #4caf50; font-size: 14px; text-transform: uppercase; }
+        .info-lokus-kbb p { margin: 0; font-size: 11px; color: #ccc; line-height: 1.5; }
+        
+        /* Container Fitur UMKM Dinamis */
+        .umkm-container {
+            background: linear-gradient(90deg, rgba(76, 175, 80, 0.15) 0%, rgba(18, 18, 18, 0) 100%);
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            margin: 10px 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .umkm-text h4 { color: #4caf50; margin: 0; font-size: 13px; text-transform: uppercase; font-family: sans-serif; }
+        .umkm-text p { color: #eee; margin: 5px 0 0 0; font-size: 11px; font-family: sans-serif; }
+        .umkm-badge { background: #4caf50; color: #000; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+    <div class="hdr">
+        <div class="hdr-l">
+            <div class="logo">AUD</div>
+            <div class="hdr-t">
+                <h1>Monitoring Pengadaan & Pemberdayaan UMKM - Kab. Bandung Barat</h1>
+                <span>Artifact Kelompok 7 &middot; Lokus: KBB &middot; Tahun Anggaran 2026</span>
+            </div>
+        </div>
+        <div class="hdr-r">
+            <div class="ll"><span class="ldot"></span> LIVE MONITORING</div>
+            <div class="yr">KELOMPOK 7</div>
+            <button class="mobile-kpi-btn" onclick="document.getElementById('kpi').classList.toggle('open')">📊 KPI</button>
+        </div>
+    </div>
+
+    <div class="umkm-container">
+        <div class="umkm-text">
+            <h4> Strategi Integrasi UMKM Lokal Bandung Barat</h4>
+            <p>Analisis Real-time: Potensi anggaran <b id="umkm-dynamic-value" style="color: #81c784;">Memuat data...</b> untuk pemberdayaan UMKM lokal.</p>
+        </div>
+        <div class="umkm-badge">STRATEGI DAERAH AKTIF</div>
+    </div>
+
+
+
+    <div class="kpi-backdrop" onclick="document.getElementById('kpi').classList.remove('open')"></div>
+    <div class="kpi" id="kpi"></div>
+
+    <div class="ml">
+        <div class="mc">
+            <div id="map"></div>
+            <div class="moc" id="mf"></div>
+            <div class="mlb" id="legend-container">
+                <button class="legend-btn" onclick="document.getElementById('legend-container').classList.toggle('open')">ℹ️ Legenda KBB</button>
+                <div class="legend-content" id="legend"></div>
+            </div>
+        </div>
+        <div class="sb" id="sidebar">
+            <div class="sb-handle" onclick="document.getElementById('sidebar').classList.toggle('expanded')"></div>
+            <div class="sbh"><div class="sbt" id="tabs"></div></div>
+            <div class="sbc" id="sbc"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="rupModal">
+        <div class="modal">
+            <div class="modal-top" id="modalTop"></div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                Sistem Audit Mandiri Kabupaten Bandung Barat &middot; Dikembangkan oleh Kelompok 7 - 2026
+            </div>
+        </div>
+    </div>
+</body>
+</html>
